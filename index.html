@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interactif - Culture Générale</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- Écran de démarrage -->
+        <div class="start-screen" id="startScreen">
+            <div class="start-content">
+                <img src="logo.svg" alt="Quiz" style="width: 100px; height: 100px; margin-bottom: 20px;">
+                <h1>Quiz Culture Générale</h1>
+                <p>Testez vos connaissances avec ce quiz interactif</p>
+                <div class="quiz-stats">
+                    <div class="stat">
+                        <i class="fas fa-question-circle"></i>
+                        <span>10 Questions</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>~5 minutes</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-trophy"></i>
+                        <span>Tous niveaux</span>
+                    </div>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">
+                    <i class="fas fa-play"></i>
+                    Commencer le quiz
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz actif -->
+        <div class="quiz-screen hidden" id="quizScreen">
+            <!-- Barre de progression -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <!-- Compteur de question -->
+            <div class="question-counter">
+                Question <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
+            </div>
+
+            <!-- Question -->
+            <div class="question-section">
+                <div class="question-text" id="questionText"></div>
+                
+                <!-- Réponses -->
+                <div class="answers" id="answers"></div>
+            </div>
+
+            <!-- Boutons -->
+            <div class="quiz-buttons">
+                <button class="btn-quit" onclick="quitQuiz()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Quitter
+                </button>
+                <button class="btn-next hidden" id="nextBtn" onclick="nextQuestion()">
+                    Question suivante
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Écran de résultats -->
+        <div class="results-screen hidden" id="resultsScreen">
+            <div class="results-content">
+                <div class="results-icon" id="resultsIcon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h1>Quiz Terminé !</h1>
+                
+                <div class="score-display">
+                    <div class="score-circle" id="scoreCircle">
+                        <span id="scorePercentage">0</span>%
+                    </div>
+                    <p class="score-text" id="scoreText"></p>
+                </div>
+
+                <div class="score-details">
+                    <div class="detail-item correct">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Bonnes réponses: <strong id="correctAnswers">0</strong></span>
+                    </div>
+                    <div class="detail-item incorrect">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Mauvaises réponses: <strong id="incorrectAnswers">0</strong></span>
+                    </div>
+                    <div class="detail-item total">
+                        <i class="fas fa-list-ol"></i>
+                        <span>Total: <strong id="totalAnswers">10</strong></span>
+                    </div>
+                </div>
+
+                <div class="results-buttons">
+                    <button class="btn-play-again" onclick="restartQuiz()">
+                        <i class="fas fa-redo"></i>
+                        Rejouer
+                    </button>
+                    <button class="btn-review" onclick="reviewAnswers()">
+                        <i class="fas fa-eye"></i>
+                        Voir les réponses
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de révision -->
+        <div class="modal hidden" id="reviewModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Révision des réponses</h2>
+                    <button class="modal-close" onclick="closeReview()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="reviewContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
